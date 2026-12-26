@@ -32,6 +32,9 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 @media (hover:none),(max-width:760px){.playpill{position:static;margin-top:14px;opacity:1;transform:none}}
 @media (min-width:1240px){.stage{width:113%!important}.playpill{right:24px!important}}
 @media (prefers-reduced-motion: reduce){.playpill{display:none!important}.dd>summary svg{transition:none}.book,.book span{transition:none!important}.book:hover,.book:focus-visible{transform:none}.plus{transition:none!important}.btn{transition:none}.btn:hover{transform:none}}
+.signed{box-sizing:border-box;width:min(460px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow-y:auto;padding:36px 32px 32px;border:2px solid #0D0D0D;border-radius:20px;background:#F5E642;color:#0D0D0D;font:400 18px/1.5 'DM Sans',system-ui,sans-serif}.signed::backdrop{background:rgba(13,13,13,.6)}.signed h2{margin:20px 0 12px;font:700 36px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.035em}.signed p{margin:0 0 12px;overflow-wrap:anywhere}.signed .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;margin-top:12px;padding:0 28px;border:0;border-radius:999px;background:#0D0D0D;font:500 17px 'DM Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
+@media (prefers-reduced-motion:no-preference){.signed[open]{animation:signed .35s cubic-bezier(.2,1.25,.4,1)}@keyframes signed{from{opacity:0;transform:translateY(24px)}}}
+@media (max-width:480px){.signed{padding:28px 24px 24px}.signed h2{font-size:32px}.signed .btn{width:100%}}
 </style>
 </head>
 <body>
@@ -115,16 +118,70 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 </div>
 </footer>
 </div>
+<dialog id="signed-up" class="signed" aria-labelledby="signed-up-title">
+<svg data-mark="logo" width="72" height="36" viewBox="0 0 680 340" aria-hidden="true" style="flex: none"><path d="M0 340A340 340 0 0 1 680 340Z" fill="#0D0D0D"></path><path d="M340 -2V325M340 325L200 95M340 325L480 95M340 325L95 198M340 325L585 198" stroke="#F5E642" stroke-width="28" stroke-linecap="round" fill="none"></path><circle cx="340" cy="325" r="27" fill="#F5E642"></circle></svg>
+<h2 id="signed-up-title">Check your inbox</h2>
+<p></p>
+<p>Can't see it? Try your spam folder.</p>
+<a class="btn btn-ink" target="_blank" rel="noopener">Finish signing up</a>
+<button class="btn btn-ink" type="button" onclick="this.parentNode.close()">Got it</button>
+</dialog>
 <script>
 // Paste your newsletter form's address between the quotes to turn sign-ups on.
 var NEWSLETTER_FORM_URL = "https://app.kit.com/forms/10387079/subscriptions";
 document.querySelectorAll("form").forEach(function (f) {
-  if (NEWSLETTER_FORM_URL) { f.action = NEWSLETTER_FORM_URL; f.method = "post"; return; }
+  var status = f.querySelector("[role=status]"), button = f.querySelector("button"), input = f.querySelector("input"), note = status.innerHTML, busy = false;
+  if (NEWSLETTER_FORM_URL) { f.action = NEWSLETTER_FORM_URL; f.method = "post"; }
   f.addEventListener("submit", function (e) {
     e.preventDefault();
-    f.querySelector("[role=status]").textContent = "Sign-ups aren't open yet, so your email wasn't saved. Check back soon.";
+    if (!NEWSLETTER_FORM_URL) {
+      status.textContent = "Sign-ups aren't open yet, so your email wasn't saved. Check back soon.";
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    button.setAttribute("aria-disabled", "true");
+    status.textContent = "Signing you up…";
+    var email = input.value.trim(), stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000);
+    fetch(NEWSLETTER_FORM_URL, { method: "POST", body: new FormData(f), headers: { Accept: "application/json" }, signal: stop.signal })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        // Kit answers "success", "quarantined" (it wants a robot check at d.url) or an error.
+        if (d.status === "success") {
+          f.reset();
+          status.innerHTML = note;
+          showSignedUp(email, "");
+        } else if (d.status === "quarantined" && /^https:\/\//.test(d.url)) {
+          status.textContent = "One more step to finish signing up.";
+          showSignedUp(email, d.url);
+        } else {
+          status.textContent = "That email wasn't accepted, so you're not signed up yet. Check it and try again.";
+        }
+      })
+      .catch(function () { status.textContent = "We couldn't confirm your sign-up. Check your connection and try again."; })
+      .then(function () { clearTimeout(timer); busy = false; button.removeAttribute("aria-disabled"); });
   });
 });
+function showSignedUp(email, checkUrl) {
+  var d = document.getElementById("signed-up"), link = d.querySelector("a"), close = d.querySelector("button");
+  d.querySelector("h2").textContent = checkUrl ? "One more step" : "Check your inbox";
+  d.querySelector("p").textContent = checkUrl
+    ? "Our newsletter service needs to check you're not a robot before it can add " + email + "."
+    : "We've sent a confirmation email to " + email + ". Open it and confirm, and you're in.";
+  d.querySelector("p + p").hidden = !!checkUrl;
+  link.hidden = !checkUrl;
+  link.style.display = checkUrl ? "" : "none";
+  if (checkUrl) link.href = checkUrl; else link.removeAttribute("href");
+  close.hidden = !!checkUrl;
+  close.style.display = checkUrl ? "none" : "";
+  d.showModal();
+}
+document.getElementById("signed-up").addEventListener("click", function (e) {
+  // A click on the backdrop lands on the dialog itself, outside its box.
+  var b = this.getBoundingClientRect();
+  if (e.target === this && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)) this.close();
+});
+document.querySelector("#signed-up a").addEventListener("click", function () { document.getElementById("signed-up").close(); });
 </script><script>document.addEventListener("pointerdown",function(e){document.querySelectorAll("details.dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.dd[open]").forEach(function(d){d.removeAttribute("open")})});</script>
 </body>
 </html>
