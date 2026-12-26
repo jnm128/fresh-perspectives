@@ -286,7 +286,7 @@ function showSignedUp(email, checkUrl) {
   d.querySelector("h2").textContent = checkUrl ? "One more step" : "Check your inbox";
   d.querySelector("p").textContent = checkUrl
     ? "Our newsletter service needs to check you're not a robot before it can add " + email + "."
-    : "We've sent a confirmation email to " + email + ". Open it and confirm, and you're in.";
+    : "We've sent a confirmation email to " + email + ". Open it and confirm, and you're a part of the club.";
   d.querySelector("p + p").hidden = !!checkUrl;
   link.hidden = !checkUrl;
   link.style.display = checkUrl ? "" : "none";
