@@ -236,7 +236,7 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 </div>
 <script>
 // Paste your newsletter form's address between the quotes to turn sign-ups on.
-var NEWSLETTER_FORM_URL = "";
+var NEWSLETTER_FORM_URL = "https://app.kit.com/forms/10387079/subscriptions";
 document.querySelectorAll("form").forEach(function (f) {
   if (NEWSLETTER_FORM_URL) { f.action = NEWSLETTER_FORM_URL; f.method = "post"; return; }
   f.addEventListener("submit", function (e) {
