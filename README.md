@@ -21,13 +21,13 @@ Then open http://localhost:8000.
 
 ## Turn on newsletter sign-ups
 
-Every page with a sign-up form has this line near the bottom:
+`docs/index.html` and `docs/newsletter.html` each have this line near the bottom:
 
 ```
 var NEWSLETTER_FORM_URL = "";
 ```
 
-Paste the form's address between the quotes on each of those pages. Until then the form tells people their email wasn't saved.
+Paste the form's address between the quotes in both files. Until then the form tells people their email wasn't saved.
 
 ## Publish with GitHub Pages
 
