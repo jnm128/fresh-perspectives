@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | Fresh Perspectives</title>
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon.png">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-padding-top:68px}@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.dd{position:relative}.dd>summary svg{transition:transform .2s ease}.dd[open]>summary svg{transform:rotate(180deg)}.dd a:hover{background:#F5E642;color:#0D0D0D}.dd>summary:hover,.dd[open]>summary{background:#0D0D0D;color:#FAFAF5}.navm{display:none!important}
+@media (max-width:760px){.navd{display:none!important}.navm{display:block!important}.navcta{padding:0 16px!important;white-space:nowrap}}
+@media (max-width:480px){.logo{gap:10px!important;font-size:17px!important;line-height:1}.logo svg{width:44px}.logo span{width:min-content}.pagemark,.navcta .more{display:none}.navcta{padding:0 20px!important}form .btn{width:100%;justify-content:center}.card{min-height:0!important;gap:14px!important}
+.navm{position:static!important}.navm .sheet{top:100%!important;left:0!important;right:0!important;width:auto!important;padding:16px 20px 28px!important;border:0!important;border-bottom:2px solid #0D0D0D!important;border-radius:0 0 24px 24px!important;max-height:calc(100vh - 70px);overflow-y:auto}.navm .sheet a:not(.btn){min-height:52px!important;padding:0!important;font-size:21px}.navm .sheet p{margin:14px 0 2px!important;font-size:16px!important}.navm .sheet .btn{width:100%;justify-content:center;margin-top:18px}}
+@media (max-width:350px){.navcta{display:none!important}}
+body{margin:0;background:#FAFAF5}
+a{color:#0D0D0D}a:hover{color:#4A4A44}
+a:focus-visible{outline:3px solid #0D0D0D;outline-offset:3px}
+.dark a:focus-visible{outline-color:#F5E642}
+.btn{transition:transform .15s ease}.btn:hover{transform:translateY(-2px)}
+input::placeholder{color:#66645A;opacity:1}input:focus-visible,button:focus-visible{outline:3px solid #0D0D0D;outline-offset:3px}
+.btn-ink,.btn-ink:hover{color:#FAFAF5}.btn-zest,.btn-zest:hover{color:#0D0D0D}
+.foot a{color:#FAFAF5}.foot a:hover{color:#F5E642}
+summary{list-style:none;cursor:pointer}summary::-webkit-details-marker{display:none}summary:focus-visible{outline:3px solid #0D0D0D;outline-offset:3px;border-radius:20px}
+details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate(45deg)}.steps details{background:#FAFAF5}.steps details[open]{background:#F5E642}
+.book{transition:transform .2s ease}.book:hover,.book:focus-visible{transform:translateX(-14px)}
+.book .gr{opacity:0;transform:translate(10px,-50%);transition:opacity .15s ease,transform .2s ease}.book .by{transition:opacity .15s ease}
+.book:focus-visible .gr{opacity:1;transform:translate(0,-50%)}.book:focus-visible .by{opacity:0}
+@media (hover:hover){.book:hover .gr{opacity:1;transform:translate(0,-50%)}.book:hover .by{opacity:0}}
+.playpill{position:absolute;top:0;right:0;opacity:0;transform:translateY(4px);transition:opacity .2s ease,transform .2s ease}.stage:hover .playpill,.playpill:focus-visible,.playpill[data-paused]{opacity:1;transform:none}.playpill .on,.playpill[data-paused] .off{display:none!important}.playpill[data-paused] .on{display:inline-flex!important}
+@media (hover:none),(max-width:760px){.playpill{position:static;margin-top:14px;opacity:1;transform:none}}
+@media (min-width:1240px){.stage{width:113%!important}.playpill{right:24px!important}}
+@media (prefers-reduced-motion: reduce){.playpill{display:none!important}.dd>summary svg{transition:none}.book,.book span{transition:none!important}.book:hover,.book:focus-visible{transform:none}.plus{transition:none!important}.btn{transition:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div style="width: 100%; overflow-x: clip; background: #FAFAF5; color: #0D0D0D; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+<div id="top"></div>
+<header class="bar" style="position: sticky; top: 0; z-index: 10; background: #F5E642; border-bottom: 1px solid #0D0D0D">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 12px clamp(20px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 8px 16px">
+<a class="logo" href="index.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.02em"><svg data-mark="logo" width="48" height="24" viewBox="0 0 680 340" aria-hidden="true" style="flex: none"><path d="M0 340A340 340 0 0 1 680 340Z" fill="#0D0D0D"></path><path d="M340 -2V325M340 325L200 95M340 325L480 95M340 325L95 198M340 325L585 198" stroke="#F5E642" stroke-width="28" stroke-linecap="round" fill="none"></path><circle cx="340" cy="325" r="27" fill="#F5E642"></circle></svg><span>fresh perspectives</span></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 16px">
+<details class="dd navd" name="menu"><summary style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px">About<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5L7 9.5L11.5 5"></path></svg></summary><div style="position: absolute; top: 52px; right: 0; z-index: 20; box-sizing: border-box; padding: 8px; border: 2px solid #0D0D0D; border-radius: 18px; background: #FFFFFF; width: 200px"><a href="who-we-are.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Who we are</a><a href="how-it-works.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">How it works</a></div></details>
+<details class="dd navd" name="menu"><summary style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px">Participate<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5L7 9.5L11.5 5"></path></svg></summary><div style="position: absolute; top: 52px; right: 0; z-index: 20; box-sizing: border-box; padding: 8px; border: 2px solid #0D0D0D; border-radius: 18px; background: #FFFFFF; width: 200px"><a href="events.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Events</a><a href="the-shelf.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">The shelf</a><a href="newsletter.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Newsletter</a></div></details>
+<details class="dd navm" name="menu"><summary style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border-radius: 999px">Menu<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5L7 9.5L11.5 5"></path></svg></summary><div class="sheet" style="position: absolute; top: 52px; right: 0; z-index: 20; box-sizing: border-box; padding: 8px; border: 2px solid #0D0D0D; border-radius: 18px; background: #FFFFFF; width: 230px"><p style="margin: 8px 16px 2px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">About</p><a href="who-we-are.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Who we are</a><a href="how-it-works.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">How it works</a><p style="margin: 8px 16px 2px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Participate</p><a href="events.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Events</a><a href="the-shelf.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">The shelf</a><a href="newsletter.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; text-decoration: none">Newsletter</a><a class="btn btn-ink" href="events.html" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 999px; font-weight: 500; text-decoration: none; background: #0D0D0D">Join a session</a></div></details>
+<a class="btn btn-ink navcta" aria-label="Join a session" href="events.html" style="display: inline-flex; flex: none; align-items: center; min-height: 44px; box-sizing: border-box; margin-left: 6px; padding: 0 22px; border-radius: 999px; background: #0D0D0D; text-decoration: none">Join<span class="more">&nbsp;a session</span></a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" style="background: #F5E642">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(46px, 6.6vw, 84px); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance">Come think out loud.</h1>
+<p style="margin: 0; max-width: 620px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5">Every session is free, online and about 45 minutes. Bring a thought about the book, even a half-formed one.</p>
+<a class="btn btn-ink" href="https://luma.com/calendar/cal-lAnS2HrXy6Z426z" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 999px; font-weight: 500; text-decoration: none; background: #0D0D0D">See sessions on Luma</a>
+</div>
+<svg class="pagemark" viewBox="0 0 680 340" aria-hidden="true" style="flex: 0 1 340px; min-width: 0; height: auto"><path d="M0 340A340 340 0 0 1 680 340Z" fill="#0D0D0D"></path><path d="M340 -2V325M340 325L200 95M340 325L480 95M340 325L95 198M340 325L585 198" stroke="#F5E642" stroke-width="20" stroke-linecap="round" fill="none"></path><circle cx="340" cy="325" r="27" fill="#F5E642"></circle></svg>
+</div>
+</section>
+<section id="upcoming" style="background: #FAFAF5; background-image: radial-gradient(#DAD5C5 1.4px, transparent 1.4px); background-size: 24px 24px">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px); display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance">Upcoming sessions</h2>
+<iframe src="https://luma.com/embed/calendar/cal-lAnS2HrXy6Z426z/events" title="Upcoming sessions on Luma" loading="lazy" style="display: block; width: 100%; height: 600px; border: 2px solid #0D0D0D; border-radius: 20px; background: #FFFFFF; box-sizing: border-box" allowfullscreen></iframe>
+<p style="margin: 0">Want updates when new dates go up? <a href="https://luma.com/calendar/cal-lAnS2HrXy6Z426z" style="font-weight: 500">Follow our calendar on Luma</a>.</p>
+</div>
+</section>
+<section class="dark" style="background: #0D0D0D; color: #FAFAF5">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 72px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; flex: 1 1 380px; min-width: 0; color: #F5E642">First time? You'll be fine.</h2>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+<p style="margin: 0; max-width: 620px; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: #E8E4D8">We open with a quick icebreaker: your name, where you're dialing in from, and what you're curious about. It's okay if you're not caught up on the reading.</p>
+<a class="btn btn-zest" href="community-guidelines.html" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 999px; font-weight: 500; text-decoration: none; background: #F5E642; border: 2px solid #0D0D0D">Read the guidelines</a>
+</div>
+</div>
+</section>
+<section style="background: #E8E4D8">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 72px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; flex: 1 1 300px; min-width: 0">Past seasons</h2>
+<ul style="flex: 2 1 520px; min-width: 0; margin: 0; padding: 0; list-style: none">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 2px solid #0D0D0D"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.03em">Ruined by Design</span><span>Mike Monteiro, August to October 2026</span></li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 2px solid #0D0D0D"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.03em">User Friendly</span><span>Cliff Kuang with Robert Fabricant, April to June 2026</span></li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 2px solid #0D0D0D"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.03em">Hello World</span><span>Hannah Fry, January to March 2026</span></li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 2px solid #0D0D0D"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.03em">Emotional Design</span><span>Don Norman, December 2025</span></li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 20px 0; border-top: 2px solid #0D0D0D"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; letter-spacing: -0.03em">Laws of UX</span><span>Jon Yablonski, July to October 2025</span></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="dark foot" style="background: #0D0D0D; color: #FAFAF5">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(56px, 6vw, 80px) clamp(20px, 4vw, 40px) 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 44px 40px; font-size: 16px">
+<div style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<svg width="84" height="42" viewBox="0 0 680 340" aria-hidden="true" style="display: block; margin-bottom: 8px"><path d="M0 340A340 340 0 0 1 680 340Z" fill="#F5E642"></path><path d="M340 -2V325M340 325L200 95M340 325L480 95M340 325L95 198M340 325L585 198" stroke="#0D0D0D" stroke-width="22" stroke-linecap="round" fill="none"></path><circle cx="340" cy="325" r="27" fill="#0D0D0D"></circle></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; line-height: 1.1; letter-spacing: -0.03em; color: #F5E642">fresh perspectives</span>
+<span style="max-width: 280px; color: #E8E4D8">ux for the curious. not just the credentialed.</span>
+<div style="display: flex; gap: 10px; margin-top: 8px">
+<a href="https://www.linkedin.com/groups/12870609/" aria-label="LinkedIn group" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 2px solid #4A4A44; border-radius: 999px; font-weight: 500; text-decoration: none">LinkedIn</a>
+</div>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: #F5E642">Participate</h2>
+<a href="events.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Events</a>
+<a href="the-shelf.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">The shelf</a>
+<a href="newsletter.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Newsletter</a>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: #F5E642">About</h2>
+<a href="who-we-are.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Who we are</a>
+<a href="how-it-works.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">How it works</a>
+</div>
+<div style="flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.01em; color: #F5E642">Legal</h2>
+<a href="community-guidelines.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Community Guidelines</a>
+<a href="code-of-conduct.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Code of Conduct</a>
+<a href="privacy-policy.html" style="display: flex; align-items: center; min-height: 40px; text-decoration: none">Privacy Policy</a>
+</div>
+</div>
+<p style="margin: 0; padding-top: 24px; border-top: 2px solid #3A3A36; font-size: 15px; color: #C9C5B8">© 2026 Fresh Perspectives. A UX book club since 2023.</p>
+</div>
+</footer>
+</div>
+<script>document.addEventListener("pointerdown",function(e){document.querySelectorAll("details.dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.dd[open]").forEach(function(d){d.removeAttribute("open")})});</script>
+</body>
+</html>
