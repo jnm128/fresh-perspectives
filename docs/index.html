@@ -35,6 +35,8 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 .signed{box-sizing:border-box;width:min(460px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow-y:auto;padding:36px 32px 32px;border:2px solid #0D0D0D;border-radius:20px;background:#FAFAF5;color:#0D0D0D;font:400 18px/1.5 'DM Sans',system-ui,sans-serif}.signed::backdrop{background:rgba(13,13,13,.6)}.signed .mark{display:grid;place-items:center;box-sizing:border-box;width:84px;height:84px;border:2px solid #0D0D0D;border-radius:16px;background:#F5E642}.signed h2{margin:20px 0 12px;font:700 36px/1.05 'Space Grotesk',sans-serif;letter-spacing:-.035em}.signed p{margin:0 0 12px;overflow-wrap:anywhere}.signed .btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:52px;margin-top:12px;padding:0 28px;border:0;border-radius:999px;background:#0D0D0D;font:500 17px 'DM Sans',system-ui,sans-serif;text-decoration:none;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.signed[open]{animation:signed .35s cubic-bezier(.2,1.25,.4,1)}@keyframes signed{from{opacity:0;transform:translateY(24px)}}}
 @media (max-width:480px){.signed{padding:28px 24px 24px}.signed h2{font-size:32px}.signed .btn{width:100%}}
+.bad input{box-shadow:0 0 0 2px #0D0D0D}.bad [role=status]{display:flex;gap:8px;font-weight:500}.bad [role=status]::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#0D0D0D;color:#FAFAF5;font:700 15px/1 'Space Grotesk',sans-serif}
+@media (max-width:480px){.bad>div{display:contents!important}.bad input{flex:none!important}.bad .btn{order:1}}
 </style>
 </head>
 <body>
@@ -250,6 +252,24 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 var NEWSLETTER_FORM_URL = "https://app.kit.com/forms/10387079/subscriptions";
 document.querySelectorAll("form").forEach(function (f) {
   var status = f.querySelector("[role=status]"), button = f.querySelector("button"), input = f.querySelector("input"), note = status.innerHTML, busy = false;
+  // Our own messages replace the browser's pop-up bubble.
+  f.noValidate = true;
+  status.id = input.id + "-status";
+  input.setAttribute("aria-describedby", status.id);
+  function showError(message) {
+    f.classList.add("bad");
+    input.setAttribute("aria-invalid", "true");
+    status.textContent = message;
+    input.focus();
+  }
+  function clearError() {
+    f.classList.remove("bad");
+    input.removeAttribute("aria-invalid");
+    status.innerHTML = note;
+  }
+  input.addEventListener("input", function () {
+    if (f.classList.contains("bad") && !emailProblem(input)) clearError();
+  });
   if (NEWSLETTER_FORM_URL) { f.action = NEWSLETTER_FORM_URL; f.method = "post"; }
   f.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -258,6 +278,9 @@ document.querySelectorAll("form").forEach(function (f) {
       return;
     }
     if (busy) return;
+    var problem = emailProblem(input);
+    if (problem) { showError(problem); return; }
+    clearError();
     busy = true;
     button.setAttribute("aria-disabled", "true");
     status.textContent = "Signing you up…";
@@ -274,13 +297,21 @@ document.querySelectorAll("form").forEach(function (f) {
           status.textContent = "One more step to finish signing up.";
           showSignedUp(email, d.url);
         } else {
-          status.textContent = "That email wasn't accepted, so you're not signed up yet. Check it and try again.";
+          showError("That email wasn't accepted, so you're not signed up yet. Check it and try again.");
         }
       })
       .catch(function () { status.textContent = "We couldn't confirm your sign-up. Check your connection and try again."; })
       .then(function () { clearTimeout(timer); busy = false; button.removeAttribute("aria-disabled"); });
   });
 });
+// Says what's wrong with the email, or nothing if it looks fine.
+function emailProblem(input) {
+  var email = input.value.trim();
+  if (!email) return input.validity.badInput ? "That email doesn't look right. Try one like you@email.com." : "Enter your email to sign up.";
+  if (email.indexOf("@") < 0) return "Your email is missing an @. Try one like you@email.com.";
+  if (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)) return "That email doesn't look right. Try one like you@email.com.";
+  return "";
+}
 function showSignedUp(email, checkUrl) {
   var d = document.getElementById("signed-up"), link = d.querySelector("a"), close = d.querySelector("button");
   d.querySelector("h2").textContent = checkUrl ? "One more step" : "Check your inbox";
