@@ -19,7 +19,7 @@ This began as a Claude Design canvas. The two do not sync, so this repository is
 - Space Grotesk 700 for headings, DM Sans 400 and 500 for body text
 - Text on Ink buttons and tags is Cream, never Zest or pure white
 - Logo: half circle with spokes. In the hero grid it sits in the middle tile and does not move
-- Tagline: "ux for the curious. not just the credentialed."
+- Tagline: "The UX book club for the curious and opinionated"
 - Voice: concrete, curious, warm, plain. Short sentences
 
 ## Rules
