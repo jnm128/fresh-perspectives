@@ -6,7 +6,8 @@ Static site for a UX book club run by Joanna Minott and Bhavna Bhavanishankar. P
 
 - `docs/` is the published site. Nothing private goes in it.
 - `docs/index.html` is home. The others are `who-we-are`, `how-it-works`, `events`, `the-shelf`, `newsletter`, `community-guidelines`, `code-of-conduct` and `privacy-policy`.
-- `docs/images/` holds the two moderator photos, the season's book cover and the site icon.
+- `docs/images/` holds the two moderator photos, the season's book cover, the site icon and `share.png`, the picture shown when a page is shared.
+- Each page has its own search description and share tags in its head. A new page needs them too, plus a line in `docs/sitemap.xml`.
 - The header, About and Participate menus, and footer are repeated in all nine pages. Change one, change them all.
 
 Preview with `python3 -m http.server 8000 --directory docs`. Check changes at 1280px and 390px wide, with no sideways scrolling.
