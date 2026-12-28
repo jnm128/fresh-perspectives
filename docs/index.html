@@ -39,6 +39,7 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 @media (max-width:480px){.bad>div{display:contents!important}.bad input{flex:none!important}.bad .btn{order:1}}
 .steps details.closing{background:#FAFAF5}.steps details.closing .plus{transform:none}
 @media (prefers-reduced-motion:no-preference){.steps details{transition:background-color .35s ease}.steps .plus{transition-duration:.35s}}
+@media (max-width:760px){.pick{grid-template-columns:minmax(0,1fr)!important}.pick>img{width:180px!important}}
 </style>
 </head>
 <body>
@@ -164,21 +165,23 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 </div>
 </section>
 
-<section id="schedule" class="dark" aria-labelledby="next-title" style="background: #0D0D0D; color: #FAFAF5">
-<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 36px 72px">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="margin: 0; align-self: flex-start; padding: 6px 18px; border-radius: 999px; background: #F5E642; color: #0D0D0D; font-size: 16px; font-weight: 500">This season's winner</p>
-<h2 id="next-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.05em; color: #F5E642">Co-Existence</h2>
+<section id="schedule" aria-labelledby="next-title" style="background: #0D0D0D; color: #0D0D0D">
+<div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 40px)">
+<div class="pick" style="box-sizing: border-box; padding: clamp(28px, 4vw, 56px); border-radius: 20px; background: #FAFAF5; display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; gap: 32px clamp(32px, 5vw, 72px)">
+<img src="images/co-existence.jpg" alt="Cover of Co-Existence by Ethan Mollick" width="464" height="700" style="display: block; box-sizing: border-box; width: 100%; height: auto; border: 2px solid #0D0D0D; border-radius: 10px">
+<div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
+<p style="margin: 0; padding: 6px 18px; border-radius: 999px; background: #F5E642; font-size: 16px; font-weight: 500">This season's winner</p>
+<h2 id="next-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(42px, 6.4vw, 84px); line-height: 1; letter-spacing: -0.05em">Co-Existence</h2>
 <p style="margin: 0; font-size: clamp(18px, 1.6vw, 20px); font-weight: 500">The Next Phase of AI, by Ethan Mollick</p>
-<p style="margin: 0; max-width: 480px; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; color: #E8E4D8">AI isn't only a tool we design with anymore. It's something we work next to. What does that change about our craft, and what stays ours? You voted for it, so come argue about it.</p>
-
-<p style="margin: 0"><a href="https://www.goodreads.com/book/show/245786509-co-existence" target="_blank" rel="noopener" style="color: #FAFAF5; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500">View on Goodreads</a></p>
-</div>
-<div style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: clamp(28px, 3vw, 40px); border-radius: 20px; background: #FAFAF5; color: #0D0D0D; display: flex; flex-direction: column; align-items: flex-start; gap: 16px">
-<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 32px); line-height: 1.1; letter-spacing: -0.03em">Get the book club schedule</h3>
-<p style="margin: 0">Follow our calendar on Luma and you'll get updates when new sessions go up.&nbsp;</p>
+<p style="margin: 0; max-width: 540px; font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5">AI isn't only a tool we design with anymore. It's something we work next to. What does that change about our craft, and what stays ours? You voted for it, so come argue about it.</p>
+<a href="https://www.goodreads.com/book/show/245786509-co-existence" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 500">View on Goodreads</a>
+<div style="align-self: stretch; margin-top: 8px; padding-top: 28px; border-top: 2px solid #E8E4D8; display: flex; flex-direction: column; align-items: flex-start; gap: 14px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(23px, 2.4vw, 28px); line-height: 1.1; letter-spacing: -0.03em">Get the book club schedule</h3>
+<p style="margin: 0">Follow our calendar on Luma and you'll get updates when new sessions go up.</p>
 <a class="btn btn-zest" href="https://luma.com/calendar/cal-lAnS2HrXy6Z426z" style="display: inline-flex; align-items: center; min-height: 54px; box-sizing: border-box; padding: 0 28px; border-radius: 999px; background: #F5E642; border: 2px solid #0D0D0D; font-weight: 500; text-decoration: none">Sign up for the schedule</a>
 <p style="margin: 0; font-size: 15px; color: #4A4A44">Prefer your own calendar app? Choose Add iCal Subscription on the same page.</p>
+</div>
+</div>
 </div>
 </div>
 </section>
