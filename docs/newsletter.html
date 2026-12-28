@@ -149,7 +149,7 @@ document.querySelectorAll("form").forEach(function (f) {
     status.innerHTML = note;
   }
   input.addEventListener("input", function () {
-    if (f.classList.contains("bad") && !emailProblem(input)) clearError();
+    if (f.classList.contains("bad") && validEmail(input)) clearError();
   });
   if (NEWSLETTER_FORM_URL) { f.action = NEWSLETTER_FORM_URL; f.method = "post"; }
   f.addEventListener("submit", function (e) {
@@ -159,8 +159,7 @@ document.querySelectorAll("form").forEach(function (f) {
       return;
     }
     if (busy) return;
-    var problem = emailProblem(input);
-    if (problem) { showError(problem); return; }
+    if (!validEmail(input)) { showError("Enter a valid email."); return; }
     clearError();
     busy = true;
     button.setAttribute("aria-disabled", "true");
@@ -185,13 +184,8 @@ document.querySelectorAll("form").forEach(function (f) {
       .then(function () { clearTimeout(timer); busy = false; button.removeAttribute("aria-disabled"); });
   });
 });
-// Says what's wrong with the email, or nothing if it looks fine.
-function emailProblem(input) {
-  var email = input.value.trim();
-  if (!email) return input.validity.badInput ? "That email doesn't look right. Try one like you@email.com." : "Enter your email to sign up.";
-  if (email.indexOf("@") < 0) return "Your email is missing an @. Try one like you@email.com.";
-  if (!input.validity.valid || !/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(email)) return "That email doesn't look right. Try one like you@email.com.";
-  return "";
+function validEmail(input) {
+  return input.validity.valid && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(input.value.trim());
 }
 function showSignedUp(email, checkUrl) {
   var d = document.getElementById("signed-up"), link = d.querySelector("a"), close = d.querySelector("button");
