@@ -37,6 +37,8 @@ details .plus{transition:transform .2s ease}details[open] .plus{transform:rotate
 @media (max-width:480px){.signed{padding:28px 24px 24px}.signed h2{font-size:32px}.signed .btn{width:100%}}
 .bad input{box-shadow:0 0 0 2px #0D0D0D}.bad [role=status]{display:flex;gap:8px;font-weight:500}.bad [role=status]::before{content:"!";flex:none;display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border-radius:50%;background:#0D0D0D;color:#FAFAF5;font:700 15px/1 'Space Grotesk',sans-serif}
 @media (max-width:480px){.bad>div{display:contents!important}.bad input{flex:none!important}.bad .btn{order:1}}
+.steps details.closing{background:#FAFAF5}.steps details.closing .plus{transform:none}
+@media (prefers-reduced-motion:no-preference){.steps details{transition:background-color .35s ease}.steps .plus{transition-duration:.35s}}
 </style>
 </head>
 <body>
@@ -327,5 +329,37 @@ document.getElementById("signed-up").addEventListener("click", function (e) {
 });
 document.querySelector("#signed-up a").addEventListener("click", function () { document.getElementById("signed-up").close(); });
 </script><script>document.addEventListener("pointerdown",function(e){document.querySelectorAll("details.dd[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.dd[open]").forEach(function(d){d.removeAttribute("open")})});</script>
+<script>
+// Lists that show one item at a time: glide open and closed. Without this script they still work, just without the glide.
+document.querySelectorAll(".steps").forEach(function (list) {
+  var items = Array.from(list.querySelectorAll("details")), still = matchMedia("(prefers-reduced-motion: reduce)");
+  function isOpen(d) { return d.open && !d.classList.contains("closing"); }
+  function glide(d, open) {
+    var from = d.offsetHeight, summary = d.querySelector("summary");
+    if (d.glide) d.glide.cancel();
+    d.classList.toggle("closing", !open);
+    if (open) d.open = true;
+    var to = open ? d.offsetHeight : summary.offsetHeight + d.offsetHeight - d.clientHeight;
+    d.style.overflow = "hidden";
+    var run = d.glide = d.animate({ height: [from + "px", to + "px"] }, { duration: still.matches ? 0 : 350, easing: "cubic-bezier(.3,0,.1,1)" });
+    run.onfinish = function () {
+      if (!open) d.open = false;
+      d.classList.remove("closing");
+      d.style.overflow = "";
+      d.glide = null;
+    };
+  }
+  items.forEach(function (d) {
+    // The browser would snap the open item shut, so this script closes it instead.
+    d.removeAttribute("name");
+    d.querySelector("summary").addEventListener("click", function (e) {
+      e.preventDefault();
+      var open = !isOpen(d);
+      if (open) items.forEach(function (o) { if (o !== d && isOpen(o)) glide(o, false); });
+      glide(d, open);
+    });
+  });
+});
+</script>
 </body>
 </html>
